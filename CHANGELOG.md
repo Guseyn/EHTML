@@ -1,4 +1,5 @@
-# Release 3.0.21
+# Release 3.0.22
 
-b952ed5 update version in package.json to 3.0.21 (guseyn, Wed Jul 29 20:32:04 2026 +0400)
-8a4b080 some improvements, including for emitting read file events in e-form (guseyn, Wed Jul 29 20:31:59 2026 +0400)
+ed36d1f update version in package.json to 3.0.22 (guseyn, Sun Sep 27 12:33:06 2026 +0400)
+0ba3c0e fix minor bugs (guseyn, Sun Sep 27 12:33:03 2026 +0400)
+7846644 update docs (guseyn, Sat Aug 1 11:43:16 2026 +0400)
