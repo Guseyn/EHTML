@@ -1,8 +1,6 @@
 import getNodeScopedState from '#ehtml/getNodeScopedState.js'
 import evaluatedStringWithParamsFromState from '#ehtml/evaluatedStringWithParamsFromState.js'
-import evaluateActionsOnProgress from '#ehtml/evaluateActionsOnProgress.js'
 import evaluateActionsOnOpenConnection from '#ehtml/evaluateActionsOnOpenConnection.js'
-import evaluateActionsOnCloseConnection from '#ehtml/evaluateActionsOnCloseConnection.js'
 
 export default class ESse extends HTMLTemplateElement {
   constructor() {

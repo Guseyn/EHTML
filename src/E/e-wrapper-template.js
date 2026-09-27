@@ -51,7 +51,7 @@ export default class EWrapperTemplate extends HTMLTemplateElement {
     )
 
     const headers = evaluatedValueWithParamsFromState(
-      this.getAttribute('data-headers') || '${{}}',
+      this.getAttribute('data-request-headers') || '${{}}',
       state,
       this
     )
@@ -91,7 +91,7 @@ export default class EWrapperTemplate extends HTMLTemplateElement {
     this.parentNode.insertBefore(fetchedContent, this)
 
     const placeholderSelector = this.getAttribute('data-where-to-place')
-    const how = this.getAttribute('data-how-to-place') || 'after'
+    const how = this.getAttribute('data-how-to-place') || 'instead'
 
     const placeholder = this.parentNode.querySelector(placeholderSelector)
 
