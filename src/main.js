@@ -94,6 +94,13 @@ function mutationHandler(mutations) {
   for (const mut of mutations) {
     if (mut.type === 'childList') {
       for (const node of mut.addedNodes) {
+        // A node can be gone again before the observer runs: the same template
+        // mapped twice in one turn replaces what the first mapping inserted.
+        // Cut off from its parents it has no state, so its ${...} would fail,
+        // or find a global of the same name (window.pages for id="pages").
+        if (!node.isConnected) {
+          continue
+        }
         activateNode(node)
       }
     }
