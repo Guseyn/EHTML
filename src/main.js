@@ -75,7 +75,14 @@ import '#ehtml/actions/exports.js'
  *                       MUTATION OBSERVER
  * ====================================================================
  *
- * Watches childList changes under <body> (not attribute changes).
+ * Watches childList changes in the whole document (not attribute changes).
+ *
+ * It observes `document`, not <body>, on purpose: the customized built-ins
+ * polyfill observes `document` too, and it starts observing first, so an
+ * inserted <template is="e-if"> is upgraded (connectedCallback has run)
+ * before activateNode sends it ehtml:activated. Some engines (TermDOM)
+ * notify the observers of nearer nodes first, so with <body> here an
+ * element would be activated before it is upgraded and miss the event.
  *
  * For each added node, activateNode:
  *   • evaluates ${...} in data-text, data-value, etc.
@@ -127,7 +134,7 @@ export function turnEhtmlObserverOn() {
   if (observerIsOn) {
     return
   }
-  observer.observe(document.body, {
+  observer.observe(document, {
     childList: true,
     subtree: true
   })
