@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "checkJs": false,
+    "paths": {
+      "#ehtml/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}
